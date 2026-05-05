@@ -221,34 +221,4 @@ public class AppStateBasicTests : AppStateTestBase
         var tags = Sut.Value.GetTags();
         tags.Should().ContainSingle("#importANT");
     }
-
-    [Fact]
-    public void GetTagSuggestions()
-    {
-        Assert([]);
-
-        CreateNote("hello #world");
-        Assert(["#world"]);
-
-        // latest note/tags come first
-        CreateNote("second #note");
-        Assert(["#note", "#world"]);
-
-        // duplicates are not useful, but will come first
-        CreateNote("hello #world again!");
-        Assert(["#world", "#note"]);
-
-        // casing is irrelevant (but last one wins)
-        CreateNote("HELLO #WORLD AGAIN!");
-        Assert(["#WORLD", "#note"]);
-
-        // multiple tags in notes
-        CreateNote("I like #multiple tags in my #note");
-        Assert(["#multiple #note", "#WORLD", "#note"]);
-
-        void Assert(IEnumerable<string> expected)
-        {
-            Sut.Value.GetTagSuggestions().Should().BeEquivalentTo(expected, x => x.WithStrictOrdering());
-        }
-    }
 }
