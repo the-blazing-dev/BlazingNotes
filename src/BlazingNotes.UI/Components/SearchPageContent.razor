@@ -1,0 +1,20 @@
+@inject IState<AppState> AppState
+
+@if (NoteSearcher.IsSearchTermLongEnough(Query ?? ""))
+{
+    // .ToList() could be a performance/memory issue somewhen
+    var all = AppState.Value.GetSearchableNotes()
+        .OrderByDescending(x => x.PrimaryDate)
+        .ToList();
+    <NoteCardListSeparated Notes="all" SearchText="@Query"/>
+}
+else
+{
+    <NoteCardList Notes="[]"
+                  Headline="Suchergebnisse"
+                  NoNotesText="Bitte einen Suchbegriff mit mindestens 3 Zeichen eingeben"/>
+}
+
+@code {
+    [Parameter] public string? Query { get; set; }
+}

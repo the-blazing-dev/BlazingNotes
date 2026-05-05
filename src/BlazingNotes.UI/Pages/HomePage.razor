@@ -5,49 +5,17 @@
 
 <MudStack Spacing="6">
 
-    <HomePageCreateNoteCard InputChanged="HandleInputChanged"/>
+    <HomePageCreateNoteCard/>
 
     @{
-        // do search before we pass everything to the NoteCardListSeparated component so we can limit the result list
-        var searchable = AppState.Value.GetSearchableNotes()
-            .OrderByDescending(x => x.PrimaryDate)
-            .ToList();
-        var result = NoteSearcher.Search(searchable, _input);
-        if (result.LongEnough)
-        {
-            var split = result.Split();
-            var subset = split.notArchived.Concat(split.hidden).Concat(split.archived).ToList();
-            var href = SearchPage.GetUrl(_input);
-
-            <NoteCardListSeparated Notes="subset" SearchText="@_input">
-                <AfterLastCardContent>
-                    <MudButton Href="@href"
-                               Variant="Variant.Outlined"
-                               EndIcon="@Icons.Material.Filled.ArrowForward"
-                               Class="note-card-text-width">
-                        Continue search
-                    </MudButton>
-                </AfterLastCardContent>
-            </NoteCardListSeparated>
-        }
-        else
-        {
-            @* ShowNoteCount=false because we show only 10 preview items *@
-            <NoteCardList Headline="Zuletzt erstellt"
-                          Notes="AppState.Value.GetHomePageNotes()"
-                          ShowNoteCount="false"/>
-        }
+        @* ShowNoteCount=false because we show only 10 preview items *@
+        <NoteCardList Headline="Zuletzt erstellt"
+                      Notes="AppState.Value.GetHomePageNotes()"
+                      ShowNoteCount="false"/>
     }
 
 </MudStack>
 
 @code {
-
-    string _input = "";
-
-    private void HandleInputChanged(string x)
-    {
-        _input = x;
-    }
 
 }

@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Runtime.InteropServices;
 
 namespace BlazingNotes.Infrastructure.Utils;
 
@@ -25,8 +26,16 @@ public static class SqLiteFileHelper
 
     private static string ResolveAppData(string path)
     {
-        var appDataValue = Environment.GetEnvironmentVariable("APPDATA");
-        path = path.Replace("%appdata%", appDataValue, StringComparison.OrdinalIgnoreCase);
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            var appDataValue = Environment.GetEnvironmentVariable("APPDATA");
+            path = path.Replace("%appdata%", appDataValue, StringComparison.OrdinalIgnoreCase);
+        }
+        else
+        {
+            path = path.Replace("%appdata%", "~");
+        }
+
         return path;
     }
 }

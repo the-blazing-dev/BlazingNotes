@@ -11,22 +11,7 @@
                   Label="Search"
                   Immediate/>
 
-    @{
-        // .ToList() could be a performance/memory issue somewhen
-        var all = AppState.Value.GetSearchableNotes()
-            .OrderByDescending(x => x.PrimaryDate)
-            .ToList();
-        if (NoteSearcher.IsSearchTermLongEnough(Query ?? ""))
-        {
-            <NoteCardListSeparated Notes="all" SearchText="@Query"/>
-        }
-        else
-        {
-            <NoteCardList Notes="[]"
-                          Headline="Suchergebnisse"
-                          NoNotesText="Bitte einen Suchbegriff mit mindestens 3 Zeichen eingeben"/>
-        }
-    }
+    <SearchPageContent Query="@Query"/>
 </MudStack>
 
 @code {

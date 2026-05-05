@@ -8,19 +8,19 @@
             <MudStack Spacing="2" Class="">
                 <MudTextField T="string"
                               @ref="_inputField"
-                              Value="_input"
-                              ValueChanged="HandleInputChanged"
+                              Value="_text"
+                              ValueChanged="_nonRenderingValueChanged"
+                              OnKeyDown="_nonRenderingKeyDown"
+                              Immediate="true"
                               AutoGrow="true"
                               Lines="3"
                               MaxLines="10"
-                              Immediate="true"
-                              OnKeyDown="_nonRenderingKeyDown"
                               AutoFocus="true"
                               Variant="Variant.Outlined"
                               TextUpdateSuppression="false"
-                              Label="Suchen oder Erstellen"
+                              Label="Neue Notiz erstellen"
                               Class="mb-0"
-                              Placeholder="Hier kannst du nach bestehenden Notizen suchen und gleichzeitig neue Notizen erstellen"/>
+                              ShrinkLabel="true"/>
                 <MudStack Row Spacing="2" onclick="addHashtagCharacter">
                     @* .d-sm-none: hidden from small upwards (because larger devices probably have keyboards) *@
                     <MudButton Color="Color.Primary"
@@ -34,14 +34,12 @@
                                Variant="Variant.Filled"
                                StartIcon="@Icons.Material.Filled.Add"
                                FullWidth
-                               Disabled="!_input.HasContent()"
                                OnClick="() => HandleCreate(false)"
                                title="Create new note: [CTRL+ENTER]">
                         Create
                     </MudButton>
                     <MudButton Color="Color.Primary"
                                Variant="Variant.Filled"
-                               Disabled="!_input.HasContent()"
                                OnClick="() => HandleCreate(true)"
                                Class="bz-icon-only-button"
                                title="Create and Archive: [CTRL+ALT+ENTER]">
@@ -55,50 +53,41 @@
 
 @code {
 
-    string _input = "";
+    string _text = "";
     MudTextField<string> _inputField = null!;
-    Func<KeyboardEventArgs, Task> _nonRenderingKeyDown = null!;
-
-    [Parameter] public EventCallback<string> InputChanged { get; set; }
+    Action<KeyboardEventArgs> _nonRenderingKeyDown = null!;
+    Action<string> _nonRenderingValueChanged = null!;
 
     protected override void OnInitialized()
     {
         _nonRenderingKeyDown = BzEventUtil.AsNonRenderingEventHandler<KeyboardEventArgs>(HandleKeyDown);
+        _nonRenderingValueChanged = BzEventUtil.AsNonRenderingEventHandler<string>(HandleValueChanged);
         base.OnInitialized();
     }
 
-    private async Task HandleCreate(bool isArchived)
+    private void HandleCreate(bool isArchived)
     {
-        Dispatch(new NoteActions.CreateNoteRequestAction(_input, isArchived));
-        await HandleInputChanged("");
+        if (!_text.HasContent())
+        {
+            return;
+        }
+
+        Dispatch(new NoteActions.CreateNoteRequestAction(_text, isArchived));
+        _inputField.SetText("");
     }
 
-    private async Task HandleKeyDown(KeyboardEventArgs args)
+    private void HandleKeyDown(KeyboardEventArgs args)
     {
         if (args.IsSaveShortcut(out var isArchived))
         {
-            await HandleCreate(isArchived);
+            HandleCreate(isArchived);
+            _ = InvokeAsync(StateHasChanged);
         }
     }
 
-    private Task HandleInputChanged(string arg)
+    private void HandleValueChanged(string arg)
     {
-        _input = arg;
-        return InputChanged.InvokeAsync(arg);
-    }
-
-    private async Task HandleAddTags(string tagsToAdd)
-    {
-        if (_input.HasContent() &&
-            !char.IsWhiteSpace(_input.Last()))
-        {
-            _input += " ";
-        }
-
-        _input += tagsToAdd + " ";
-
-        await _inputField.FocusAsync();
-        await InputChanged.InvokeAsync(_input);
+        _text = arg;
     }
 
     private async Task HandleHashtag()

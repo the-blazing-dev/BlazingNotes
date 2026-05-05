@@ -13,18 +13,25 @@
         <a href="" class="h-100">
             <MudImage Src="_content/BlazingNotes.UI/img/logo.svg" Style="max-height: 100%" Class="py-2"/>
         </a>
-        <a href="">
+        <a href="" class="d-none d-sm-inline">
             <MudText Typo="Typo.h5" Class="ml-3" Color="Color.Primary">BlazingNotes</MudText>
         </a>
         <MudSpacer/>
+        <NavBarSearchBox @bind-Value="_searchText" @bind-Value:after="CheckOverlayVisibility"/>
     </MudAppBar>
     <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
         <NavMenu/>
     </MudDrawer>
     <MudMainContent>
-        <MudContainer MaxWidth="MaxWidth.False" Class="py-6">
+        <MudContainer MaxWidth="MaxWidth.False" Class="py-6 relative">
             @Body
             <NoteCreateFab/>
+            <MudOverlay @bind-Visible="_searchOverlayVisible"
+                        AutoClose LightBackground ZIndex="1150">
+                <div @onclick:stopPropagation="true" class="ma-5">
+                    <SearchPageContent Query="@_searchText"/>
+                </div>
+            </MudOverlay>
         </MudContainer>
     </MudMainContent>
 </MudLayout>
@@ -41,6 +48,9 @@
 @code {
     bool _drawerOpen = true;
     bool _isDarkMode;
+    string _searchText = "";
+    bool _searchOverlayVisible;
+
     MudThemeProvider _mudThemeProvider = null!;
 
     readonly MudTheme _mudTheme = new()
@@ -80,6 +90,11 @@
     void DrawerToggle()
     {
         _drawerOpen = !_drawerOpen;
+    }
+
+    private void CheckOverlayVisibility()
+    {
+        _searchOverlayVisible = _searchText.HasContent();
     }
 
 }

@@ -1,0 +1,37 @@
+<MudTextField T="string"
+              Value="Value"
+              ValueChanged="HandleValueChanged"
+              Immediate DebounceInterval="250"
+              AdornmentIcon="@Icons.Material.Outlined.Search"
+              OnAdornmentClick="ForceValueChanged"
+              OnClearButtonClick="HandleClearButtonClick"
+              Adornment="Adornment.End"
+              Variant="Variant.Outlined"
+              Margin="Margin.Dense" Clearable Class="search-box"
+              @onfocus="ForceValueChanged"/>
+
+@code {
+
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private async Task HandleValueChanged(string newValue)
+    {
+        if (Value != newValue)
+        {
+            Value = newValue;
+            await ValueChanged.InvokeAsync(Value);
+        }
+    }
+
+    private Task HandleClearButtonClick()
+    {
+        return HandleValueChanged(""); // faster than waiting for the debounce
+    }
+
+    private Task ForceValueChanged()
+    {
+        return ValueChanged.InvokeAsync(Value);
+    }
+
+}
