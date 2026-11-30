@@ -1,4 +1,5 @@
 ﻿@inherits LayoutComponentBase
+@inject IJSRuntime Js
 
 <MudThemeProvider @ref="@_mudThemeProvider"
                   Theme="_mudTheme"
@@ -83,6 +84,7 @@
     {
         if (firstRender)
         {
+            await Js.InvokeVoidAsync("recordWasmStartup");
             _isDarkMode = await _mudThemeProvider.GetSystemPreference();
             StateHasChanged();
         }

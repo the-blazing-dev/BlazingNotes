@@ -2,6 +2,7 @@
 @using BlazingNotes.Logic.Services
 @inject INoteStore NoteStore
 @inject IState<AppState> AppState
+@inject IJSRuntime Js
 
 <BzPageTitle>Info</BzPageTitle>
 
@@ -52,6 +53,12 @@
             @NoteStore.GetDescription() <br/>
             <br/>
             Total note count: <b>@AppState.Value.Notes.Count.ToString("N0")</b> <br/>
+            @if (_wasmStartupMilliseconds is double startupMilliseconds)
+            {
+                <br/>
+                <span>WASM startup (to first rendered view): <b>@startupMilliseconds.ToString("N0") ms</b></span>
+                <br/>
+            }
             <br/>
             <MudButton Variant="Variant.Outlined" Color="Color.Info" OnClick="HandleExport">Export notes</MudButton>
         </MudCardContent>
@@ -59,6 +66,20 @@
 </MudStack>
 
 @code {
+
+    private double? _wasmStartupMilliseconds;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _wasmStartupMilliseconds = await Js.InvokeAsync<double?>("getWasmStartupMilliseconds");
+            if (_wasmStartupMilliseconds is not null)
+            {
+                StateHasChanged();
+            }
+        }
+    }
 
     private void HandleExport()
     {

@@ -21,3 +21,20 @@ async function downloadFileFromStream(fileName, contentStreamReference) {
 function showPicker(el) {
     el.showPicker();
 }
+
+function recordWasmStartup() {
+    const startup = window.blazingNotesWasmStartup;
+    if (startup && startup.durationMs === null) {
+        startup.durationMs = performance.now() - startup.startedAt;
+    }
+}
+
+function getWasmStartupMilliseconds() {
+    const startup = window.blazingNotesWasmStartup;
+    if (!startup) {
+        return null;
+    }
+
+    recordWasmStartup();
+    return startup.durationMs;
+}
