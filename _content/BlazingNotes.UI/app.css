@@ -56,6 +56,11 @@ mark {
 }
 
 /* app-specific styles */
+
+.mud-appbar .search-box {
+    max-width: 20em;
+}
+
 input::placeholder, textarea::placeholder {
     font-weight: 300;
 }
