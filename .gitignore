@@ -8,3 +8,4 @@ riderModule.iml
 
 # gives yourself the possibility to create files that are not included, e.g. appdb.gitignored.sqlite
 *gitignore*
+.DS_Store

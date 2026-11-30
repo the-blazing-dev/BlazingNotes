@@ -29,11 +29,14 @@ public static class SqLiteFileHelper
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             var appDataValue = Environment.GetEnvironmentVariable("APPDATA");
-            path = path.Replace("%appdata%", appDataValue, StringComparison.OrdinalIgnoreCase);
+            path = path.Replace("%appdata%", appDataValue ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                StringComparison.OrdinalIgnoreCase);
         }
         else
         {
-            path = path.Replace("%appdata%", "~");
+            path = path.Replace("%appdata%",
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                StringComparison.OrdinalIgnoreCase);
         }
 
         return path;

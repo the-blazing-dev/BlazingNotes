@@ -27,7 +27,8 @@
             @Body
             <NoteCreateFab/>
             <MudOverlay @bind-Visible="_searchOverlayVisible"
-                        AutoClose LightBackground ZIndex="1150">
+                        AutoClose ZIndex="1150" 
+                        LightBackground="_isDarkMode" DarkBackground="!_isDarkMode">
                 <div @onclick:stopPropagation="true" class="ma-5">
                     <SearchPageContent Query="@_searchText"/>
                 </div>
