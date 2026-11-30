@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "BlazingNotes.WasmApp",
   "resources": {
-    "hash": "sha256-XqXYDw/9FsSHUHwAP/8XBdRMtwEN6aX9+ZfYpmFAeao=",
+    "hash": "sha256-IUQjQvU9ZCa0ZZdPFnoUZy3sI6pnKEdIIeynBbK3Ti4=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -70,9 +70,9 @@
       "System.wasm": "sha256-IIKRw/1Tj73qX1r/QyNSmPtCAiRQDinpf+bYsDaO2jc=",
       "netstandard.wasm": "sha256-GhUPZxE/kwvZdksbayNIqKhqQ1QRlnR7Wk8Oq3JMOsk=",
       "System.Private.CoreLib.wasm": "sha256-F2Sjx5S5zp2U7YIl/w1xM3JmuAJJA6JHxLfBliQRLEo=",
-      "BlazingNotes.Logic.wasm": "sha256-VaBk5m/IbEc27vkPYFHB7e529nWJ91eKXridz4VT9xE=",
-      "BlazingNotes.UI.wasm": "sha256-ItM13zz43OrkeRnxZiFMsyeexcVtMg/kQT8BdC9MX/I=",
-      "BlazingNotes.WasmApp.wasm": "sha256-CTua0kHoaXr1D8HN7i15pH2wS+Os213Gff6UpTY7fW0="
+      "BlazingNotes.Logic.wasm": "sha256-VXoSqnH7Lb6jwm4eFWDRzxd+p7iH00d1iLsxGVSMcM8=",
+      "BlazingNotes.UI.wasm": "sha256-Ja+33CHQ3x7qcfIMPjCwXFRzd2j4pxr2R5h/deGM8Zo=",
+      "BlazingNotes.WasmApp.wasm": "sha256-FM2hRXPXLzBKhlexp9YeuzkCWbs52+YU+vu50d8LhZo="
     }
   },
   "cacheBootResources": true,
