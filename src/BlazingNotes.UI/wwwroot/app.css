@@ -175,6 +175,22 @@ bz-search {
     height: 100% !important;
 }
 
+.search-overlay.mud-overlay {
+    align-items: flex-start;
+}
+
+.search-overlay-content {
+    --search-overlay-gap: clamp(0.5rem, 2vw, 1.25rem);
+    box-sizing: border-box;
+    margin: var(--search-overlay-gap);
+    margin-top: calc(var(--mud-appbar-height, 64px) + var(--search-overlay-gap));
+    max-height: calc(100vh - var(--mud-appbar-height, 64px) - var(--search-overlay-gap) - var(--search-overlay-gap));
+    max-height: calc(100dvh - var(--mud-appbar-height, 64px) - var(--search-overlay-gap) - var(--search-overlay-gap));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
 /* links inside cards should look like links */
 .mud-card-content a {
     text-decoration: underline;
