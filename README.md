@@ -57,7 +57,8 @@ And I won't forget them, because they are in BlazingNotes - my second brain - al
 ## Run it
 
 Installers will come soon - in the meantime you have to clone the repo and run it manually.  
-You also need to have the [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) installed.
+You also need to have the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) installed.
+Run the WebAssembly app on `http://localhost:8400` to keep using its browser-local notes. The server app uses separate storage and runs on `http://localhost:8402` (HTTPS: `https://localhost:8401`).
 
 1. clone the repo
 2. navigate into the directory `/scripts/`

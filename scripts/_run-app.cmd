@@ -1,1 +1,1 @@
-dotnet run --project ../src/BlazingNotes.ServerApp/
+dotnet run --project ../src/BlazingNotes.WasmApp/ --launch-profile http
