@@ -57,7 +57,7 @@ And I won't forget them, because they are in BlazingNotes - my second brain - al
 ## Run it
 
 Installers will come soon - in the meantime you have to clone the repo and run it manually.  
-You also need to have the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) installed.
+You also need to have the [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) installed.
 
 1. clone the repo
 2. navigate into the directory `/scripts/`

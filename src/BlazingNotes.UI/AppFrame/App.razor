@@ -5,10 +5,10 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <base href="/"/>
-    <link rel="icon" type="image/png" href="_content/BlazingNotes.UI/img/logo.png"/>
+    <link rel="icon" type="image/png" href="@Assets["_content/BlazingNotes.UI/img/logo.png"]"/>
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet"/>
-    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="_content/BlazingNotes.UI/app.css"/>
+    <link href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" rel="stylesheet"/>
+    <link rel="stylesheet" href="@Assets["_content/BlazingNotes.UI/app.css"]"/>
     @*uncomment/fix/find approach for every app to reenable component based styles*@
     @*<link rel="stylesheet" href="_content/BlazingNotes.UI/BlazingNotes.UI.styles.css"/>*@
     <HeadOutlet @rendermode="InteractiveServer"/>
@@ -16,9 +16,9 @@
 
 <body>
 <Routes @rendermode="InteractiveServer"/>
-<script src="_framework/blazor.web.js"></script>
-<script src="_content/MudBlazor/MudBlazor.min.js"></script>
-<script src="_content/BlazingNotes.UI/app.js?v=3"></script>
+<script src="@Assets["_framework/blazor.web.js"]"></script>
+<script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
+<script src="@Assets["_content/BlazingNotes.UI/app.js"]"></script>
 
 </body>
 
