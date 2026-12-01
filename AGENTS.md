@@ -2,7 +2,7 @@
 
 ## Project overview
 
-- BlazingNotes is a .NET 10 solution. Keep project target frameworks and package choices consistent with the existing project files.
+- BlazingNotes is a .NET 11 solution. Keep project target frameworks and package choices consistent with the existing project files.
 - The solution is under `src/BlazingNotes.sln`. Projects are split into `Logic`, `Infrastructure`, `UI`, `WasmApp`, `ServerApp`, and `Logic.Tests`.
 - The server and WebAssembly app have different persistence needs. The accepted architecture decisions are in `docs/decisions/`; read the relevant ADR before changing storage or JavaScript interop.
 - For local use, always start `BlazingNotes.WasmApp` on `http://localhost:8400`; notes are stored in browser-local storage for that origin. `ServerApp` uses separate SQLite storage and must use HTTP port `8402` (HTTPS port `8401`).

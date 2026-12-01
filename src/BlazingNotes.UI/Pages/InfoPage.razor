@@ -1,5 +1,6 @@
 ﻿@page "/info"
 @using BlazingNotes.Logic.Services
+@using System.Runtime.InteropServices
 @inject INoteStore NoteStore
 @inject IState<AppState> AppState
 @inject IJSRuntime Js
@@ -51,6 +52,8 @@
         <MudCardContent>
             Note store: <b>@NoteStore.GetName()</b> <br/>
             @NoteStore.GetDescription() <br/>
+            <br/>
+            .NET runtime: <b>@RuntimeInformation.FrameworkDescription</b> <br/>
             <br/>
             Total note count: <b>@AppState.Value.Notes.Count.ToString("N0")</b> <br/>
             @if (_wasmStartupMilliseconds is double startupMilliseconds)
